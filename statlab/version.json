@@ -1,0 +1,6 @@
+{
+  "latestVersion": "1.2.0",
+  "versionCode": 3,
+  "apkUrl": "https://tototoken.cn/statlab/TaiyanStatLab-v1.2.apk",
+  "changelog": "默认绑定 tototoken.cn 云端自动同步源，全员启动自动更新最新样本，修复小屏标题折行。"
+}

@@ -1,0 +1,31 @@
+name: Sync Taiyan StatLab Tracks
+
+on:
+  schedule:
+    # 13:38 UTC = 21:38 Beijing Time daily
+    - cron: '38 13 * * *'
+  workflow_dispatch:
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run track sync
+        env:
+          TRACK_D_FEED_URL: ${{ secrets.TRACK_D_FEED_URL }}
+          TRACK_W_FEED_URL: ${{ secrets.TRACK_W_FEED_URL }}
+          OUT_FILE: tracks_latest.json
+        run: node sync_tracks.mjs
+      - name: Commit updated tracks_latest.json
+        run: |
+          git config user.name "TaiyanStatLab Bot"
+          git config user.email "bot@taiyan-statlab.local"
+          git add tracks_latest.json
+          git diff --cached --quiet || git commit -m "chore(sync): update tracks_latest.json"
+          git push
