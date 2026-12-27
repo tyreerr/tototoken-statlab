@@ -2,8 +2,9 @@ name: Sync Taiyan StatLab Tracks
 
 on:
   schedule:
-    # 13:35 UTC = 21:35 Beijing Time daily
+    # 13:35 UTC = 21:35 Beijing Time daily (plus 21:45 fallback if upstream publishes a few minutes later)
     - cron: '35 13 * * *'
+    - cron: '45 13 * * *'
   workflow_dispatch:
 
 jobs:
