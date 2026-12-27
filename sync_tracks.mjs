@@ -1,17 +1,17 @@
 #!/usr/bin/env node
 /**
  * Taiyan StatLab Cloud Auto-Sync Worker (Zero-dependency Node 22 script)
- * Deploy on GitHub Actions (cron 38 13 * * * = 21:38 Beijing Time) or any Node host
- * to automatically publish desensitized `tracks_latest.json` for Android clients.
+ * Deploy on GitHub Actions (cron 35 13 * * * = 21:35 Beijing Time) or any Node host
+ * to automatically publish desensitized `statlab/tracks_latest.json` for Android clients.
  */
 import fs from 'node:fs';
 import path from 'node:path';
 
-const OUT_FILE = process.env.OUT_FILE || path.resolve('tracks_latest.json');
+const OUT_FILE = process.env.OUT_FILE || path.resolve('statlab/tracks_latest.json');
 
 function loadExisting() {
   if (!fs.existsSync(OUT_FILE)) {
-    return { version: '1.0.0', syncedAt: new Date().toISOString(), trackD: [], trackW: [] };
+    return { version: '1.2.0', syncedAt: new Date().toISOString(), trackD: [], trackW: [] };
   }
   return JSON.parse(fs.readFileSync(OUT_FILE, 'utf8'));
 }
@@ -69,7 +69,7 @@ async function main() {
   }
 
   const next = {
-    version: '1.0.0',
+    version: current.version || '1.2.0',
     syncedAt: new Date().toISOString(),
     trackD: mergeRecords(current.trackD || [], incomingD),
     trackW: mergeRecords(current.trackW || [], incomingW),
